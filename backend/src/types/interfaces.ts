@@ -1,4 +1,4 @@
-import { UserRole } from './enums';
+import { UsageScenario, UserRole } from './enums';
 
 export interface AuthUser {
   id: string;
@@ -10,4 +10,12 @@ export interface ApiResponse<T> {
   success: boolean;
   data: T;
   message?: string;
+}
+
+export interface UsageReportQuery {
+  assetId?: string;
+  userId?: string;
+  scenario?: UsageScenario;
+  startDate?: string;
+  endDate?: string;
 }

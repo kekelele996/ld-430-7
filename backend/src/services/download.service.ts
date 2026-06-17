@@ -32,4 +32,11 @@ export class DownloadService {
       licenseVersion: `${asset.licenseType}-2026.1`,
     });
   }
+
+  findUnreported(userId: string) {
+    return this.downloadModel
+      .find({ downloaderId: userId, isReported: false })
+      .sort({ downloadedAt: -1 })
+      .exec();
+  }
 }

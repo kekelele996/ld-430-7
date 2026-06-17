@@ -8,12 +8,14 @@ import { DownloadController } from './controllers/download.controller';
 import { HealthController } from './controllers/health.controller';
 import { ReviewController } from './controllers/review.controller';
 import { TagController } from './controllers/tag.controller';
+import { UsageReportController } from './controllers/usageReport.controller';
 import { Asset, AssetSchema } from './models/asset.schema';
 import { Category, CategorySchema } from './models/category.schema';
 import { Collection, CollectionSchema } from './models/collection.schema';
 import { DownloadRecord, DownloadRecordSchema } from './models/downloadRecord.schema';
 import { ReviewRecord, ReviewRecordSchema } from './models/reviewRecord.schema';
 import { Tag, TagSchema } from './models/tag.schema';
+import { UsageReport, UsageReportSchema } from './models/usageReport.schema';
 import { AssetService } from './services/asset.service';
 import { CategoryService } from './services/category.service';
 import { CollectionService } from './services/collection.service';
@@ -21,6 +23,7 @@ import { DownloadService } from './services/download.service';
 import { ReviewService } from './services/review.service';
 import { StorageService } from './services/storage.service';
 import { TagService } from './services/tag.service';
+import { UsageReportService } from './services/usageReport.service';
 import { AuditLogMiddleware } from './middlewares/auditLog.middleware';
 import { AuthMiddleware } from './middlewares/auth.middleware';
 import { RateLimitMiddleware } from './middlewares/rateLimit.middleware';
@@ -38,10 +41,11 @@ import { ValidationMiddleware } from './middlewares/validation.middleware';
       { name: DownloadRecord.name, schema: DownloadRecordSchema },
       { name: ReviewRecord.name, schema: ReviewRecordSchema },
       { name: Tag.name, schema: TagSchema },
+      { name: UsageReport.name, schema: UsageReportSchema },
     ]),
   ],
-  controllers: [HealthController, AssetController, CategoryController, CollectionController, DownloadController, ReviewController, TagController],
-  providers: [AssetService, CategoryService, CollectionService, DownloadService, ReviewService, StorageService, TagService],
+  controllers: [HealthController, AssetController, CategoryController, CollectionController, DownloadController, ReviewController, TagController, UsageReportController],
+  providers: [AssetService, CategoryService, CollectionService, DownloadService, ReviewService, StorageService, TagService, UsageReportService],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

@@ -8,13 +8,19 @@ import type { AuthUser } from '../types/interfaces';
 import { ok } from '../utils/response';
 
 @ApiTags('downloads')
-@Controller()
+@Controller(DOWNLOAD_ROUTES.root)
 export class DownloadController {
   constructor(private readonly downloadService: DownloadService) {}
 
-  @Get(DOWNLOAD_ROUTES.root)
+  @Get()
   async findAll() {
     return ok(await this.downloadService.findAll());
+  }
+
+  @Get(DOWNLOAD_ROUTES.unreported)
+  async findUnreported(@Req() req: Request & { user?: AuthUser }) {
+    const user = req.user ?? { id: 'anonymous' };
+    return ok(await this.downloadService.findUnreported(user.id));
   }
 
   @Post(DOWNLOAD_ROUTES.byAsset)

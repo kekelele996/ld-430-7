@@ -9,6 +9,12 @@ export class RbacMiddleware implements NestMiddleware {
     if (req.method === 'POST' && routePath.includes('/downloads')) {
       return next();
     }
+    if (req.method === 'POST' && routePath.includes('/usage-reports')) {
+      return next();
+    }
+    if (routePath.includes('/usage-reports/by-') && req.user?.role !== UserRole.Admin && req.user?.role !== UserRole.Moderator) {
+      throw new ForbiddenException('仅管理员可导出用途清单');
+    }
     const writeMethod = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method);
     if (writeMethod && req.user?.role === UserRole.Viewer) {
       throw new ForbiddenException('Viewer 只能浏览和下载免费素材');

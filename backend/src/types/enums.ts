@@ -45,6 +45,18 @@ export enum TagCategory {
   Other = 'Other',
 }
 
+export enum UsageScenario {
+  Advertising = 'Advertising',
+  PrintMedia = 'PrintMedia',
+  WebDesign = 'WebDesign',
+  AppDesign = 'AppDesign',
+  SocialMedia = 'SocialMedia',
+  VideoProduction = 'VideoProduction',
+  Presentation = 'Presentation',
+  Merchandise = 'Merchandise',
+  Other = 'Other',
+}
+
 export enum UserRole {
   Admin = 'Admin',
   Moderator = 'Moderator',
